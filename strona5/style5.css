@@ -1,0 +1,146 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    font-family: Arial, sans-serif;
+}
+.container{
+   background-color: lightblue;
+   transition: background-color 0.5s ease;
+   width: 100vw;
+   height: 100vh;
+   display: flex;
+   justify-content: center;
+   align-content: center;
+   color: #082b40;
+}
+.developer{
+    position: relative;
+    width: 500px;
+    height: 300px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* lekkie cieniowanie */
+    border-radius: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: whitesmoke;
+    margin-top: 100px;
+
+}
+.description{
+  position: relative;
+    margin-top: 20px;
+    margin-right: 20px;
+}
+.cv_img{
+    height: 250px;
+    width: auto;
+    border: 3px solid black;
+    border-radius: 10px;
+    padding: 3px;
+    margin: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6); /* lekkie cieniowanie */
+}
+.cv_button{
+    background-color: #082b40;
+    color: white;
+    width: 120px;
+    height: 30px;
+    border-radius: 10px;
+    border: none;
+    font-size: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6); /* lekkie cieniowanie */
+    cursor: pointer;
+    margin-top: 20px;
+
+}
+#switch {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 60px;
+  height: 30px;
+  background-color: #082b40;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 5px;
+  top: 5px;
+  background-color: white;
+  transition: transform 0.3s, background-color 0.3s;
+  border-radius: 50%;
+}
+
+/* przesunięcie kółka, gdy zaznaczone */
+#switch:checked + .slider::before {
+  transform: translateX(30px);
+  background-color: #082b40;
+}
+
+/* opcjonalnie zmiana koloru tła suwaka */
+#switch:checked + .slider {
+  background-color: white;
+}
+
+.container:has(.developer #switch:checked) {
+    background-color: #082b40;
+    transition: background-color 0.3s ease;
+    color: white;
+}
+.developer:has(#switch:checked) {
+    background-color: #082b40;
+    transition: background-color 0.3s ease;
+}
+.container:has(#switch:checked) .cv_button {
+    background-color: white;
+    color: #082b40;
+    transition: background-color 0.3s ease;
+}
+.container:has(#switch:checked) .cv_img {
+    border: 3px solid #082b40;
+}
+
+
+@media (max-width: 700px){
+    .developer{
+        flex-direction: column;
+        width: 350px;
+        height: 520px;
+        margin-top: 40px;
+        align-items: center;
+        justify-content: center;
+    }
+    .description{
+        text-align: center;
+        top: 0px;
+        margin: 20px;
+        
+    }
+}
+
+
+
+
+
+
+@media (min-width: 701px) {
+
+
+}
+
+@media (min-width: 500px) and (max-width: 700px){
+
+}
+@media (max-width: 499px){
+    
+
+}

@@ -1,0 +1,235 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    
+}
+.kontener {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-color: lightblue;
+}
+.galeria{
+    width: 90%;
+    aspect-ratio: 960 / 660;
+    max-width: 960px;
+    max-height: 660px;
+    margin: auto;
+    background-color: white;
+    position: relative;
+    top: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.warstwa {
+    position: absolute;
+    width: 93.75%;
+    aspect-ratio: 900 / 600;
+    max-width: 900px;
+    max-height: 600px;
+    margin: 0;
+    opacity: 1; 
+    /* background-color: red; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;    
+}
+.zdjecie_kontener{
+    position: absolute;
+    width: 100%;
+    aspect-ratio: 900 / 600;
+    max-width: 900px;
+    max-height: 600px;
+    display: flex;
+}
+.q1, .q2, .q3, .q4{
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+.q1{
+    background-position: 0 0;
+    transition-delay: 0s;
+    width: 25%;
+    max-width: 225px;
+    height: 100%;
+    opacity: 0;
+}
+.q2{
+    background-position: 33.33% 0;
+    transition-delay: 0.1s;
+    width: 25%;
+    max-width: 225px;
+    height: 100%;
+    opacity: 0;
+}
+.q3{
+    background-position: 66.66% 0;
+    transition-delay: 0.2s;
+    width: 25%;
+    max-width: 225px;
+    height: 100%;
+    opacity: 0;
+}
+.q4{
+    background-position: 100% 0;
+    transition-delay: 0.3s;
+    width: 25%;
+    max-width: 225px;
+    height: 100%;
+    opacity: 0;
+}
+.warstwa:target .zdjecie_kontener .q1,
+.warstwa:target .zdjecie_kontener .q2,
+.warstwa:target .zdjecie_kontener .q3,
+.warstwa:target .zdjecie_kontener .q4{
+    opacity: 1;
+}
+.tytul{
+    color: white;
+    font-size: 40px;
+    font-family: 'Rubik', sans-serif;
+    margin-top: 30%;
+    opacity: 0;
+    transition:
+        opacity 0.5s ease-in,
+        filter 0.5s ease-in;
+    filter: blur(8px);
+    z-index: 20;
+    font-size: clamp(10px, 5.5vw, 40px);
+}
+.warstwa:target .tytul {
+    opacity: 1;
+    filter: blur(0px);
+    z-index: 10;
+    transition: 
+        opacity 0.5s ease-out 0.35s,
+        filter 0.5s ease-out 0.35s;
+}
+.cytat{
+    display: flex;
+    justify-content: center;
+    align-items: center;   
+    color: white;
+    background-color: #7AB5CC;
+    width: 100%;
+    height: 10%;
+    margin-top: 2%;
+    font-style: italic;
+    font-size: clamp(10px, 1.5vw, 40px);
+    position: relative;
+    z-index: 20;
+    transition: opacity 1s ease-in; 
+    opacity: 0;
+
+}
+.warstwa:target .cytat{
+    opacity: 0.9;
+    filter: blur(0px);
+}
+
+
+.lines{
+    display: flex;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 900 / 600;
+    max-width: 900px;
+    max-height: 600px;
+}
+.line{
+    width: 100%;
+    aspect-ratio: 225 / 600;
+    max-width: 225px;
+    max-height: 600px;
+    justify-content: center;
+    display: flex;
+    position: relative;
+}
+
+
+.trojkaty{
+    position: absolute;
+    display: flex;
+    width: 100%;
+    aspect-ratio: 900 / 600;
+    max-width: 900px;
+    max-height: 600px;
+}
+
+.trojkat{
+    width: 100%;
+    aspect-ratio: 225 / 600;
+    max-width: 225px;
+    max-height: 600px;
+    position: relative;
+}
+.trojkat::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 225 / 600;
+
+    border-top: 100% solid transparent; 
+    border-left: 2px solid white; /* Cienki, pionowy kolec */
+    line-height: 0; 
+}
+
+.zdjecie1 {
+    background-image: url('1.jpg');
+    background-repeat: no-repeat;
+    background-size: 400% 100%;
+}
+
+.zdjecie2 {
+    background-image: url('2.jpg');
+    background-repeat: no-repeat;
+    background-size: 400% 100%;
+}
+
+.zdjecie3 {
+    background-image: url('3.jpg');
+    background-repeat: no-repeat;
+    background-size: 400% 100%;
+}
+
+.zdjecie4 {
+    background-image: url('4.jpg');
+    background-repeat: no-repeat;
+    background-size: 400% 100%;
+}
+
+/* Stylizacja przycisków */
+
+.przycisk {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(10px, 3.5vw, 40px);
+    position: absolute;
+    bottom: 8%;
+    width: 26%;
+    height: 10%;
+    background-color: #7AB5CC;
+    color: white;
+    text-decoration: none;
+    border-radius: 50%;
+    cursor: pointer;
+    outline: 6px solid rgba(255, 255, 255, 0.3);
+    font-style: italic;
+}
+
+#warstwa1:target ~ .lines .line:nth-child(1) .przycisk,
+/* Krok B: Gdy aktywne jest zdjecie2, wyszukaj jego sąsiada (.lines) */
+#warstwa2:target ~ .lines .line:nth-child(2) .przycisk,
+/* Krok C: Gdy aktywne jest zdjecie3, wyszukaj jego sąsiada (.lines) */
+#warstwa3:target ~ .lines .line:nth-child(3) .przycisk,
+/* Krok D: Gdy aktywne jest zdjecie4, wyszukaj jego sąsiada (.lines) */
+#warstwa4:target ~ .lines .line:nth-child(4) .przycisk {
+    /* STYL AKTYWNY */
+    background-color: white;
+    color: #7AB5CC;
+}
+
